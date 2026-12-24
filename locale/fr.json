@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Indicateur de tarif DeepSeek",
+    "description": "Affiche PEAK ou OFF-PEAK à côté du modèle DeepSeek sélectionné dans la zone de saisie du chat, avec un compte à rebours en direct jusqu'au prochain changement de tarif. PEAK apparaît en rouge. L'indicateur ne s'affiche que pour les fournisseurs officiels DeepSeek et suit le calendrier publié : PEAK du lundi au vendredi de 01:00 à 04:00 et de 06:00 à 10:00 UTC, hors jours fériés chinois ; tout le reste est OFF-PEAK. Le calendrier des jours fériés chinois inclus dans cette version couvre 2026–2027. Tout est calculé localement ; aucune donnée n'est envoyée."
+  }
+}

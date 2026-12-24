@@ -53,6 +53,53 @@ window.__ModuleLoader__.load({
       'tariff.tooltipUncovered': 'Тариф DeepSeek: {tariff}. Следующая смена — {next}, {when} (через {countdown}). PEAK действует по будням с 01:00 до 04:00 и с 06:00 до 10:00 UTC. Календарь государственных праздников Китая на этот год не встроен, поэтому праздничные исключения не применяются.',
     }
 
+    const ZH = {
+      'tariff.aria': 'DeepSeek 费率：{tariff}。将在 {countdown} 后切换为 {next}。',
+      'tariff.tooltip': 'DeepSeek 费率：{tariff}。下次切换为 {next}：{when}（剩余 {countdown}）。PEAK 时段为工作日 UTC 01:00–04:00 和 06:00–10:00，中国法定节假日除外。',
+      'tariff.tooltipUncovered': 'DeepSeek 费率：{tariff}。下次切换为 {next}：{when}（剩余 {countdown}）。PEAK 时段为工作日 UTC 01:00–04:00 和 06:00–10:00。未内置本年度中国法定节假日日历，因此未应用节假日例外。',
+    }
+
+    const JA = {
+      'tariff.aria': 'DeepSeek 料金: {tariff}。{countdown} 後に {next} に切り替わります。',
+      'tariff.tooltip': 'DeepSeek 料金: {tariff}。次の料金: {next}（{when}、残り {countdown}）。PEAK は平日の 01:00–04:00 と 06:00–10:00 UTC（中国の法定祝日を除く）。',
+      'tariff.tooltipUncovered': 'DeepSeek 料金: {tariff}。次の料金: {next}（{when}、残り {countdown}）。PEAK は平日の 01:00–04:00 と 06:00–10:00 UTC。今年の中国の法定祝日カレンダーは含まれていないため、祝日の例外は適用されません。',
+    }
+
+    const ES = {
+      'tariff.aria': 'Tarifa de DeepSeek: {tariff}. Cambia a {next} en {countdown}.',
+      'tariff.tooltip': 'Tarifa de DeepSeek: {tariff}. Próxima tarifa: {next}, el {when} (en {countdown}). PEAK: días laborables de 01:00 a 04:00 y de 06:00 a 10:00 UTC, excepto festivos chinos.',
+      'tariff.tooltipUncovered': 'Tarifa de DeepSeek: {tariff}. Próxima tarifa: {next}, el {when} (en {countdown}). PEAK: días laborables de 01:00 a 04:00 y de 06:00 a 10:00 UTC. El calendario de festivos chinos de este año no está incluido, por lo que no se aplican las excepciones festivas.',
+    }
+
+    const FR = {
+      'tariff.aria': 'Tarif DeepSeek : {tariff}. Passage à {next} dans {countdown}.',
+      'tariff.tooltip': 'Tarif DeepSeek : {tariff}. Prochain tarif : {next}, le {when} (dans {countdown}). PEAK : jours ouvrés de 01:00 à 04:00 et de 06:00 à 10:00 UTC, hors jours fériés chinois.',
+      'tariff.tooltipUncovered': 'Tarif DeepSeek : {tariff}. Prochain tarif : {next}, le {when} (dans {countdown}). PEAK : jours ouvrés de 01:00 à 04:00 et de 06:00 à 10:00 UTC. Le calendrier des jours fériés chinois pour cette année n’est pas inclus ; les exceptions pour jours fériés ne sont donc pas appliquées.',
+    }
+
+    const DE = {
+      'tariff.aria': 'DeepSeek-Tarif: {tariff}. Wechsel zu {next} in {countdown}.',
+      'tariff.tooltip': 'DeepSeek-Tarif: {tariff}. Nächster Tarif: {next} am {when} (in {countdown}). PEAK: Werktags 01:00–04:00 und 06:00–10:00 UTC, außer an chinesischen Feiertagen.',
+      'tariff.tooltipUncovered': 'DeepSeek-Tarif: {tariff}. Nächster Tarif: {next} am {when} (in {countdown}). PEAK: Werktags 01:00–04:00 und 06:00–10:00 UTC. Der chinesische Feiertagskalender für dieses Jahr ist nicht enthalten; Feiertagsausnahmen werden daher nicht angewendet.',
+    }
+
+    const PT = {
+      'tariff.aria': 'Tarifa DeepSeek: {tariff}. Muda para {next} em {countdown}.',
+      'tariff.tooltip': 'Tarifa DeepSeek: {tariff}. Próxima tarifa: {next}, em {when} (daqui a {countdown}). PEAK: dias úteis das 01:00 às 04:00 e das 06:00 às 10:00 UTC, exceto feriados chineses.',
+      'tariff.tooltipUncovered': 'Tarifa DeepSeek: {tariff}. Próxima tarifa: {next}, em {when} (daqui a {countdown}). PEAK: dias úteis das 01:00 às 04:00 e das 06:00 às 10:00 UTC. O calendário de feriados chineses deste ano não está incluído, portanto as exceções de feriado não são aplicadas.',
+    }
+
+    const UI_DICTIONARIES = Object.freeze({
+      zh: ZH,
+      en: EN,
+      ja: JA,
+      es: ES,
+      fr: FR,
+      de: DE,
+      ru: RU,
+      pt: PT,
+    })
+
     function pad2(value) {
       return String(value).padStart(2, '0')
     }
@@ -341,7 +388,7 @@ window.__ModuleLoader__.load({
       inject: ['slots', 'locale'],
       apply(ctx) {
         ctx.effect(
-          () => ctx.locale.register(NS, { en: EN, ru: RU }),
+          () => ctx.locale.register(NS, UI_DICTIONARIES),
           'deepseek-tariff-indicator: dictionaries',
         )
         ctx.effect(() => {

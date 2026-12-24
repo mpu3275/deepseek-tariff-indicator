@@ -12,9 +12,8 @@ assert.ok(start >= 0 && end > start, 'client.js must keep the pure helper marker
 
 const names = [
   'CHINA_PUBLIC_HOLIDAYS',
-  'EN',
   'PEAK_WINDOWS_UTC',
-  'RU',
+  'UI_DICTIONARIES',
   'formatChangeTime',
   'formatCountdown',
   'getTariffState',
@@ -198,11 +197,20 @@ test('change time formatting yields a non-empty local date string and survives i
   assert.equal(helpers.formatChangeTime(value, 'not a locale !!!'), new Date(value).toISOString())
 })
 
-test('EN and RU dictionaries have identical keys and placeholders', () => {
-  assert.deepEqual(Object.keys(helpers.EN).sort(), Object.keys(helpers.RU).sort())
-  for (const key of Object.keys(helpers.EN)) {
+test('all eight UI dictionaries have identical keys and placeholders', () => {
+  const dictionaries = helpers.UI_DICTIONARIES
+  const locales = Object.keys(dictionaries)
+  assert.deepEqual(locales.slice().sort(), ['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh'])
+  for (const locale of locales) {
+    assert.deepEqual(Object.keys(dictionaries[locale]).sort(), Object.keys(dictionaries.en).sort(), locale)
+  }
+  for (const key of Object.keys(dictionaries.en)) {
     const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort()
-    assert.deepEqual(placeholders(helpers.EN[key]), placeholders(helpers.RU[key]), key)
-    assert.ok(helpers.EN[key].length > 0 && helpers.RU[key].length > 0, key)
+    for (const locale of locales) {
+      const text = dictionaries[locale][key]
+      assert.deepEqual(placeholders(text), placeholders(dictionaries.en[key]), `${locale}:${key}`)
+      assert.ok(text.length > 0, `${locale}:${key}`)
+      if (locale !== 'en') assert.notEqual(text, dictionaries.en[key], `${locale}:${key} is translated`)
+    }
   }
 })

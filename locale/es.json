@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Indicador de tarifa de DeepSeek",
+    "description": "Muestra PEAK u OFF-PEAK junto al modelo de DeepSeek seleccionado en el campo de mensaje del chat, con una cuenta atrás en vivo hasta el próximo cambio de tarifa. PEAK se muestra en rojo. El indicador solo aparece para los proveedores oficiales de DeepSeek y sigue el calendario publicado: PEAK de lunes a viernes de 01:00–04:00 y 06:00–10:00 UTC, excepto los festivos chinos; el resto del tiempo es OFF-PEAK. El calendario de festivos chinos incluido en esta versión cubre 2026–2027. Todo se calcula localmente; no se envía ningún dato."
+  }
+}

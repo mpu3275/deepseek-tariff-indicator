@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek-Tarifanzeige",
+    "description": "Zeigt PEAK oder OFF-PEAK neben dem ausgewählten DeepSeek-Modell im Chat-Eingabefeld sowie einen Live-Countdown bis zum nächsten Tarifwechsel. PEAK wird rot hervorgehoben. Die Anzeige erscheint nur bei offiziellen DeepSeek-Anbietern und folgt dem veröffentlichten Zeitplan: PEAK werktags 01:00–04:00 und 06:00–10:00 UTC, außer an chinesischen Feiertagen; außerhalb dieser Zeiten gilt OFF-PEAK. Der mitgelieferte chinesische Feiertagskalender gilt für 2026–2027. Alle Berechnungen erfolgen lokal; es werden keine Daten gesendet."
+  }
+}

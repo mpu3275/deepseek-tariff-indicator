@@ -21,6 +21,7 @@ test('bundle manifest exposes the Host, Client, locale and icon resources', () =
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.equal(pkg.dsh.client.immediately, true)
   assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-model-selection'))
+  assert.ok(pkg.files.includes('docs'))
   for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'locale/en.json', 'locale/ru.json', 'icon.svg', 'README.md']) {
     assert.ok(fs.statSync(path.join(root, file)).size > 0, file)
   }
@@ -51,14 +52,35 @@ test('CSS uses only theme tokens for color, including red for PEAK', () => {
   assert.doesNotMatch(css, /@import|url\(/)
 })
 
-test('patch inserts the package once and locale metadata is localized', () => {
+test('patch inserts the package once and locale metadata is localized for eight languages', () => {
   const patch = read('cordis.patch.yml')
   assert.equal((patch.match(/@local\/deepseek-tariff-indicator/g) ?? []).length, 1)
-  for (const language of ['en', 'ru']) {
+  const languages = ['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh']
+  const localeFiles = fs.readdirSync(path.join(root, 'locale')).sort()
+  assert.deepEqual(localeFiles, languages.map(language => `${language}.json`))
+  for (const language of languages) {
     const meta = JSON.parse(read(`locale/${language}.json`)).meta
     assert.ok(meta.title.trim().length > 0)
     assert.ok(meta.description.includes('PEAK') && meta.description.includes('OFF-PEAK'))
     assert.equal('detail' in meta, false, 'no single-image detail document is declared')
+  }
+  assert.notEqual(
+    JSON.parse(read('locale/en.json')).meta.description,
+    JSON.parse(read('locale/zh.json')).meta.description,
+  )
+})
+
+test('README embeds real PNG screenshots for OFF-PEAK and PEAK', () => {
+  const readme = read('README.md')
+  for (const name of ['off-peak.png', 'peak.png']) {
+    const relative = `docs/screenshots/${name}`
+    assert.ok(readme.includes(`](${relative})`), `${name} is embedded in README`)
+    const bytes = fs.readFileSync(path.join(root, relative))
+    assert.ok(bytes.length > 50_000, `${name} is a non-trivial screenshot`)
+    assert.deepEqual([...bytes.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+    assert.equal(bytes.toString('ascii', 12, 16), 'IHDR')
+    assert.ok(bytes.readUInt32BE(16) >= 1200, `${name} is readable at GitHub width`)
+    assert.ok(bytes.readUInt32BE(20) >= 200, `${name} shows the composer context`)
   }
 })
 

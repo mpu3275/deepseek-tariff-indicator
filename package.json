@@ -1,6 +1,6 @@
 {
   "name": "@local/deepseek-tariff-indicator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Shows the current DeepSeek API PEAK/OFF-PEAK tariff and a live countdown beside the selected model.",
@@ -19,6 +19,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
+    "docs",
     "README.md",
     "tests"
   ],

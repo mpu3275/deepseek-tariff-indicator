@@ -103,7 +103,10 @@ test('apply registers dictionaries, scoped styles, and the inline model label sl
   module.apply(ctx)
   assert.equal(localeCalls.length, 1)
   assert.equal(localeCalls[0].namespace, 'deepseekTariff')
-  assert.deepEqual(Object.keys(localeCalls[0].dictionaries), ['en', 'ru'])
+  assert.deepEqual(
+    Object.keys(localeCalls[0].dictionaries).slice().sort(),
+    ['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh'],
+  )
   assert.equal(slotCalls.length, 1)
   assert.deepEqual(slotCalls[0].options.name, 'conversation.input.model.label')
   assert.equal(slotCalls[0].options.locale, 'deepseekTariff')
