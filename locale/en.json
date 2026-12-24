@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek tariff indicator",
+    "description": "Shows PEAK or OFF-PEAK beside the selected DeepSeek model in the chat composer, with a live countdown to the next tariff change. PEAK is red. The indicator appears only for official DeepSeek provider routes and follows the published schedule: weekdays 01:00–04:00 and 06:00–10:00 UTC, excluding Chinese public holidays; all other hours are OFF-PEAK. The Chinese holiday calendar included with this version covers 2026–2027. Everything is computed locally; no data is sent."
+  }
+}
