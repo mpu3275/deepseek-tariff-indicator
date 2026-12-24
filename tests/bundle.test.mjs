@@ -22,6 +22,7 @@ test('bundle manifest exposes the Host, Client, locale and icon resources', () =
   assert.equal(pkg.dsh.client.immediately, true)
   assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-model-selection'))
   assert.ok(pkg.files.includes('docs'))
+  assert.ok(pkg.files.includes('README*.md'))
   for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'locale/en.json', 'locale/ru.json', 'icon.svg', 'README.md']) {
     assert.ok(fs.statSync(path.join(root, file)).size > 0, file)
   }
@@ -81,6 +82,31 @@ test('README embeds real PNG screenshots for OFF-PEAK and PEAK', () => {
     assert.equal(bytes.toString('ascii', 12, 16), 'IHDR')
     assert.ok(bytes.readUInt32BE(16) >= 1200, `${name} is readable at GitHub width`)
     assert.ok(bytes.readUInt32BE(20) >= 200, `${name} shows the composer context`)
+  }
+})
+
+test('README translations cover all eight languages and visibly disclose AI generation', () => {
+  const notices = {
+    'README.md': 'Сгенерировано ИИ.',
+    'README.en.md': 'AI-generated.',
+    'README.zh.md': '由 AI 生成。',
+    'README.ja.md': 'AI 生成。',
+    'README.es.md': 'Generado por IA.',
+    'README.fr.md': 'Généré par IA.',
+    'README.de.md': 'KI-generiert.',
+    'README.pt.md': 'Gerado por IA.',
+  }
+  const docs = Object.keys(notices)
+  for (const file of docs) {
+    const text = read(file)
+    assert.match(text, /^# .+\n/, `${file} has a translated title`)
+    assert.ok(text.includes(`> **${notices[file]}**`), `${file} visibly states that AI generated the plugin`)
+    assert.ok(text.includes('docs/screenshots/off-peak.png'), `${file} embeds the OFF-PEAK screenshot`)
+    assert.ok(text.includes('docs/screenshots/peak.png'), `${file} embeds the PEAK screenshot`)
+    for (const target of docs) {
+      if (target === file) continue
+      assert.ok(text.includes(`](${target})`), `${file} links to ${target}`)
+    }
   }
 })
 

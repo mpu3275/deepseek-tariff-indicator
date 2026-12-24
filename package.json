@@ -1,6 +1,6 @@
 {
   "name": "@local/deepseek-tariff-indicator",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "Shows the current DeepSeek API PEAK/OFF-PEAK tariff and a live countdown beside the selected model.",
@@ -20,7 +20,7 @@
     "locale/*.json",
     "icon.svg",
     "docs",
-    "README.md",
+    "README*.md",
     "tests"
   ],
   "dsh": {
