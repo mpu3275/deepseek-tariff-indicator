@@ -64,9 +64,13 @@ DeepSeek Harness 会像处理标准选择器一样把模型名称折叠为图标
 
 ## 安装
 
-`deepseek-tariff-indicator` 目录是一个本地包。请通过 **Plugins → Add plugin**
-选择此目录安装，或者使用 `plugin_manager` 的 `install_bundle` 动作并传入该
-目录的绝对路径。此包没有依赖项。
+从 [GitHub Releases](https://github.com/mpu3275/deepseek-tariff-indicator/releases/latest)
+下载 `.tgz` 压缩包，并把它的直接链接粘贴到 **Plugins → Add plugin**。DSH 会用
+内置的包管理器安装插件，无需 Git 和 npm。
+
+本地开发时，`deepseek-tariff-indicator` 目录是一个本地包。请通过
+**Plugins → Add plugin** 选择此目录安装，或者使用 `plugin_manager` 的
+`install_bundle` 动作并传入该目录的绝对路径。此包没有依赖项。
 
 安装后，如果界面没有自动更新，请刷新 DeepSeek Harness 窗口。插件不需要配置。
 禁用或移除插件后，徽标、其样式、计时器和词典都会被移除。

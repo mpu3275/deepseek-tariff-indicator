@@ -73,10 +73,15 @@ Exemplos:
 
 ## Instalação
 
-O diretório `deepseek-tariff-indicator` é um pacote local. Instale-o por
-**Plugins → Add plugin**, selecionando este diretório, ou com a ação
-`install_bundle` do `plugin_manager` e o caminho absoluto até ele. O pacote não
-tem dependências.
+Baixe o arquivo `.tgz` em
+[GitHub Releases](https://github.com/mpu3275/deepseek-tariff-indicator/releases/latest)
+e cole o link direto dele em **Plugins → Add plugin**. O DSH instala o plugin
+com o gerenciador de pacotes integrado; Git e npm não são necessários.
+
+Para desenvolvimento local, o diretório `deepseek-tariff-indicator` é um pacote
+local. Instale-o por **Plugins → Add plugin**, selecionando este diretório, ou
+com a ação `install_bundle` do `plugin_manager` e o caminho absoluto até ele. O
+pacote não tem dependências.
 
 Depois de instalar, atualize a janela do DeepSeek Harness se a interface não
 se atualizou automaticamente. O plugin não exige configuração. Ao desativá-lo ou

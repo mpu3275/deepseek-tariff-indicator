@@ -71,10 +71,15 @@ OFF-PEAK であると明記しています。2026–2027 年以外の年には�
 
 ## インストール
 
-`deepseek-tariff-indicator` ディレクトリはローカルのバンドルパッケージです。
-**Plugins → Add plugin** からこのディレクトリを選んでインストールするか、
-`plugin_manager` の `install_bundle` アクションにこのディレクトリの絶対パスを
-渡してください。パッケージに依存関係はありません。
+[GitHub Releases](https://github.com/mpu3275/deepseek-tariff-indicator/releases/latest)
+から `.tgz` アーカイブをダウンロードし、その直接リンクを **Plugins → Add plugin**
+に貼り付けてください。DSH は同梱のパッケージマネージャーでプラグインを
+インストールします。Git や npm は不要です。
+
+ローカル開発では `deepseek-tariff-indicator` ディレクトリはローカルのバンドル
+パッケージです。**Plugins → Add plugin** からこのディレクトリを選んで
+インストールするか、`plugin_manager` の `install_bundle` アクションにこの
+ディレクトリの絶対パスを渡してください。パッケージに依存関係はありません。
 
 インストール後、画面が自動で更新されない場合は DeepSeek Harness のウィンドウを
 更新してください。プラグインに設定は不要です。プラグインを無効化または削除
