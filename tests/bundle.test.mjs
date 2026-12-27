@@ -10,7 +10,7 @@ const read = relative => fs.readFileSync(path.join(root, relative), 'utf8')
 test('bundle manifest exposes the Host, Client, locale and icon resources', () => {
   const pkg = JSON.parse(read('package.json'))
   assert.equal(pkg.name, '@local/deepseek-tariff-indicator')
-  assert.equal(pkg.version, '1.1.2')
+  assert.equal(pkg.version, '1.1.3')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.private, true)
   assert.equal(pkg.engines.dsh, '^0.3.0-rc.5 || ^0.4.0-rc.1')
@@ -52,6 +52,16 @@ test('CSS uses only theme tokens for color, including red for PEAK', () => {
   assert.match(css, /\.dtt-badge\[data-tariff="OFF-PEAK"\]\s*\{\s*--dtt-tone: var\(--dsw-alias-state-success-primary\);/)
   assert.match(css, /font-variant-numeric: tabular-nums;/)
   assert.doesNotMatch(css, /@import|url\(/)
+})
+
+test('provider model badges keep the built-in DSH Tag tone palette', () => {
+  const source = read('client.js')
+  assert.match(source, /\.dtt-provider-badge\s*\{[^}]*border-radius:\s*999px;[^}]*font-size:\s*11px;[^}]*line-height:\s*17px;[^}]*font-weight:\s*500;/)
+  assert.match(source, /\.dtt-provider-badge\[data-tone="neutral"\]\s*\{[^}]*background:\s*var\(--dsw-alias-bg-module-platform\);[^}]*color:\s*var\(--dsw-alias-label-secondary\);/)
+  assert.match(source, /\.dtt-provider-badge\[data-tone="info"\]\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--dsw-alias-state-business-primary\) 10%, transparent\);[^}]*color:\s*var\(--dsw-alias-state-business-primary\);/)
+  assert.match(source, /\.dtt-provider-badge\[data-tone="success"\]\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--dsw-alias-state-success-primary\) 10%, transparent\);[^}]*color:\s*var\(--dsw-alias-state-success-primary\);/)
+  assert.match(source, /\.dtt-provider-badge\[data-tone="warning"\]\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--dsw-alias-state-warn-primary\) 12%, transparent\);[^}]*color:\s*var\(--dsw-alias-state-warn-primary\);/)
+  assert.doesNotMatch(source, /--dsw-alias-brand-primary/)
 })
 
 test('patch inserts the package once and locale metadata is localized for eight languages', () => {
